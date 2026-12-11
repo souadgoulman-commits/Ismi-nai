@@ -173,7 +173,7 @@ nav.scrolled{padding:4px 64px;box-shadow:0 4px 32px rgba(46,42,38,0.07)}
 
 /* ══ RÉSERVATION ══ */
 #reservation{background:var(--creme3)}
-.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.res-grid{width:100%;max-width:620px;margin-inline:auto}
 .res-left{}
 .res-left h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.8rem);font-weight:400;line-height:1.22;color:var(--encre);margin-bottom:20px}
 .res-left h2 em{font-style:italic;color:var(--argile)}
@@ -645,7 +645,7 @@ footer{background:var(--encre);padding:72px 0 0}
       <div class="res-left reveal-l">
         <div class="label">Prendre Rendez-Vous</div>
         <h2>Commençons votre <em>voyage intérieur</em></h2>
-        <p class="body-text">Les tarifs sont entièrement personnalisés selon vos besoins et objectifs. Contactez-moi directement pour un premier échange doux et sans engagement.</p>
+        <p class="body-text">Les tarifs sont entièrement personnalisés selon vos besoins et objectifs. Contactez-moi directement pour un premier échange doux et sans engagement. Un premier message suffit pour convenir d’un échange.</p>
         <div class="cta-methods">
           <a href="https://wa.me/393513174640?text=Bonjour%20Souad%2C%20je%20souhaite%20prendre%20rendez-vous%20pour%20une%20séance%20avec%20ISMI%20NAI%20%F0%9F%8C%BF" target="_blank" class="cta-link">
             <div class="cta-ico wa">📱</div>
@@ -667,40 +667,6 @@ footer{background:var(--encre);padding:72px 0 0}
         <div class="tarif-note">
           <h4>Note tarifaire</h4>
           <p>Les tarifs sont communiqués lors du premier échange, car chaque accompagnement est entièrement personnalisé selon vos besoins, objectifs et le type de séance choisi.</p>
-        </div>
-      </div>
-      <div class="reveal-r">
-        <div class="form-panel">
-          <h3>Envoyer un message</h3>
-          <p class="fsub">Je vous répondrai dans les plus brefs délais ✦</p>
-          <div id="reservForm">
-            <div class="fg-row">
-              <div class="fg"><label>Prénom *</label><input type="text" id="fname" placeholder="Votre prénom"></div>
-              <div class="fg"><label>Nom</label><input type="text" id="lname" placeholder="Votre nom"></div>
-            </div>
-            <div class="fg"><label>Email</label><input type="email" id="email" placeholder="votre@email.com"></div>
-            <div class="fg"><label>WhatsApp (optionnel)</label><input type="tel" id="phone" placeholder="+33 / +39 ..."></div>
-            <div class="fg">
-              <label>Ce que vous traversez en ce moment *</label>
-              <textarea id="msg" placeholder="Parlez-moi de vous, de ce que vous ressentez, de vos besoins..."></textarea>
-            </div>
-            <div class="fg">
-              <label>Moyen de contact préféré</label>
-              <select id="pref">
-                <option value="">Sélectionner...</option>
-                <option value="whatsapp">WhatsApp</option>
-                <option value="email">Email</option>
-                <option value="les-deux">Les deux</option>
-              </select>
-            </div>
-            <button class="form-submit" onclick="submitForm()">✦ Envoyer ma demande</button>
-            <p class="form-note">Votre message est transmis directement à Souad · Réponse bienveillante garantie</p>
-          </div>
-          <div class="form-success" id="fSuccess">
-            <div class="sico">🌿</div>
-            <h4>Message envoyé avec douceur</h4>
-            <p>Souad vous répondra très prochainement pour un premier échange bienveillant. Prenez soin de vous. ✦</p>
-          </div>
         </div>
       </div>
     </div>
@@ -826,31 +792,6 @@ const revealObs = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el => revealObs.observe(el));
 
-// ── FORM SUBMIT ──
-function submitForm() {
-  const fname = document.getElementById('fname').value.trim();
-  const lname = document.getElementById('lname').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const msg   = document.getElementById('msg').value.trim();
-  const pref  = document.getElementById('pref').value;
-
-  if (!fname) { alert('Merci de renseigner votre prénom.'); return; }
-  if (!msg)   { alert('Merci de décrire votre besoin ou ce que vous traversez.'); return; }
-
-  const name = [fname, lname].filter(Boolean).join(' ');
-  const body = `Bonjour Souad,\n\nJe m'appelle ${name}.\n\n${msg}\n\nEmail : ${email || '—'}\nTél : ${phone || '—'}\nContact préféré : ${pref || '—'}`;
-
-  const openWA  = () => window.open(`https://wa.me/393317878162?text=${encodeURIComponent(body)}`, '_blank');
-  const openMail = () => window.open(`mailto:isminai.holistique@hotmail.com?subject=${encodeURIComponent('Demande de séance — '+name)}&body=${encodeURIComponent(body)}`, '_blank');
-
-  if (pref === 'whatsapp') { openWA(); }
-  else if (pref === 'email') { openMail(); }
-  else { openWA(); setTimeout(openMail, 800); }
-
-  document.getElementById('reservForm').style.display = 'none';
-  document.getElementById('fSuccess').classList.add('show');
-}
 </script>
 </body>
 </html>
